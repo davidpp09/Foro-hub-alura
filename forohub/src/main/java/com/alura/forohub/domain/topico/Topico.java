@@ -1,0 +1,62 @@
+package com.alura.forohub.domain.topico;
+
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+
+@Table(name = "topicos")
+@Entity(name = "Topico")
+@Getter
+@AllArgsConstructor
+@EqualsAndHashCode(of = "id")
+public class Topico {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String titulo;
+    private String mensaje;
+    private String fecha_creacion;
+    @Enumerated(EnumType.STRING)
+    private Status status;
+    private String autor;
+    private String curso;
+    private Boolean borrado;
+
+    public Topico(DatosRegistroTopico datos) {
+
+        this.id = null;
+        this.titulo = datos.titulo();
+        this.mensaje = datos.mensaje();
+        this.fecha_creacion = datos.fecha_creacion();
+        this.status = datos.status();
+        this.autor = datos.login();
+        this.curso = datos.curso();;
+        this.borrado = false;
+    }
+
+    public void actualizarTopico(@Valid DatosActualizacionTopico datos){
+
+        if (datos.titulo() != null){
+            this.titulo = datos.titulo();
+        }
+        if (datos.mensaje() != null){
+            this.mensaje = datos.mensaje();
+        }
+        if (datos.fecha_creacion() != null){
+            this.fecha_creacion = datos.fecha_creacion();
+        }
+        if (datos.status() != null){
+            this.status = datos.status();
+        }
+        if (datos.autor() != null){
+            this.autor = datos.autor();
+        }
+        if (datos.curso() != null){
+            this.curso = datos.curso();
+        }
+    }
+
+}
